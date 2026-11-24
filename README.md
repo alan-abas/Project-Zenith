@@ -26,15 +26,17 @@ The website sends a product's fixed storage index to the robot. The robot uses i
 - `firmware/`: robot firmware (planned, shared with Zhiwar)
 - `docs/`: diagrams and project documentation (planned)
 
-## ▶️ How to run the website
+## ▶️ How to run the backend
 
-1. Open Terminal and go to the `frontend` folder.
+1. Open Terminal and go to the `backend` folder.
 2. Run `npm install` (first time only).
-3. Run `npm run dev`.
-4. Open the `Local:` address shown in Terminal, usually `http://localhost:5173`.
+3. Create your settings file by running `cp .env.example .env`.
+4. Run `npm run dev`.
+5. Open `http://localhost:5000/`. You should see: `{"project":"ZENITH","message":"Robot Control API is running"}`
 
-The backend server is not created yet. Its setup steps will be added here later.
+### Current API routes
 
-## 📍 Status
-
-In development. No robot hardware is connected yet.
+| Route | Purpose |
+|---|---|
+| `GET /` | Health check |
+| `GET /api/robot/status` | Temporary placeholder. It always reports `DISCONNECTED` until the real robot is connected. |
