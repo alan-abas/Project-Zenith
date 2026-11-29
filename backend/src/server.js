@@ -1,11 +1,13 @@
 // backend/src/server.js
 // Project ZENITH - Robot Control API
-// Step 7: clear error responses
+// Phase 5, Step 5: storage index route added
 
 require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const productRoutes = require('./routes/productRoutes');
+const storageZoneRoutes = require('./routes/storageZoneRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -36,6 +38,12 @@ app.get('/api/robot/status', (req, res) => {
     message: 'No robot is connected. This is a placeholder until hardware integration.',
   });
 });
+
+// Product routes: GET, POST, PUT /api/products
+app.use('/api/products', productRoutes);
+
+// Storage index routes: GET /api/storage-zones
+app.use('/api/storage-zones', storageZoneRoutes);
 
 // Unknown routes: return a clear JSON error
 app.use((req, res) => {
