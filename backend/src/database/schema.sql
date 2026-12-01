@@ -3,10 +3,13 @@
 -- NOTE: no X/Y/Z coordinates here. The Arduino keeps the coordinate map.
 
 -- Permanent physical storage locations
+-- Permanent physical storage locations
+-- quantity = how many units of the index's one product type are stacked there
 CREATE TABLE IF NOT EXISTS storage_zones (
   zone_index INTEGER PRIMARY KEY,
   zone_name  TEXT NOT NULL UNIQUE,
-  enabled    INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1))
+  enabled    INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+  quantity   INTEGER NOT NULL DEFAULT 0 CHECK (quantity >= 0)
 );
 
 -- Products and their fixed storage index

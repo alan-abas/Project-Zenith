@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
+import StorageZones from "./pages/StorageZones";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import "./App.css";
 
@@ -12,7 +13,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/products" element={<Products />} />
-          <Route path="/storage-zones" element={<PlaceholderPage title="Storage Zones" />} />
+          <Route path="/storage-zones" element={<StorageZones />} />
           <Route path="/retrieval" element={<PlaceholderPage title="Retrieval" />} />
           <Route path="/manual-control" element={<PlaceholderPage title="Manual Control" />} />
           <Route path="/monitoring" element={<PlaceholderPage title="Monitoring" />} />
